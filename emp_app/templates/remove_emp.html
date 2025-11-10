@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Remove Employee</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary: #4f46e5;
+        --primary-dark: #4338ca;
+        --danger: #ef4444;
+        --danger-dark: #dc2626;
+        --bg-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        --danger-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --card-shadow: 0 20px 60px rgba(79, 70, 229, 0.15);
+      }
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+      
+      .main-container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      
+      .header-section {
+        text-align: center;
+        margin-bottom: 40px;
+        animation: fadeInDown 0.8s ease;
+      }
+      
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #64748b;
+        text-decoration: none;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+      }
+      
+      .back-link:hover {
+        color: var(--primary);
+        gap: 12px;
+      }
+      
+      .header-section h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        background: var(--danger-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 12px;
+        letter-spacing: -0.5px;
+      }
+      
+      .header-section p {
+        font-size: 1.0625rem;
+        color: #64748b;
+        font-weight: 500;
+      }
+      
+      .icon-wrapper {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        background: var(--danger-gradient);
+        border-radius: 12px;
+        margin-bottom: 20px;
+      }
+      
+      .remove-card {
+        background: white;
+        border-radius: 24px;
+        padding: 48px;
+        box-shadow: var(--card-shadow);
+        border: 1px solid rgba(239, 68, 68, 0.1);
+        animation: fadeInUp 0.8s ease;
+      }
+      
+      .warning-banner {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        border-left: 4px solid #f59e0b;
+        padding: 20px 24px;
+        border-radius: 12px;
+        margin-bottom: 32px;
+        display: flex;
+        align-items: start;
+        gap: 16px;
+      }
+      
+      .warning-icon {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        color: #d97706;
+      }
+      
+      .warning-content h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #92400e;
+        margin-bottom: 8px;
+      }
+      
+      .warning-content p {
+        font-size: 0.9375rem;
+        color: #78350f;
+        margin: 0;
+        line-height: 1.6;
+      }
+      
+      .search-section {
+        margin-bottom: 32px;
+      }
+      
+      .search-label {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 12px;
+        letter-spacing: 0.3px;
+        display: block;
+      }
+      
+      .search-box {
+        position: relative;
+        margin-bottom: 20px;
+      }
+      
+      .search-box input {
+        width: 100%;
+        padding: 16px 20px 16px 48px;
+        font-size: 1rem;
+        font-family: 'Inter', sans-serif;
+        border: 2px solid #e2e8f0;
+        border-radius: 12px;
+        background: #f8fafc;
+        color: #1e293b;
+        transition: all 0.3s ease;
+        outline: none;
+      }
+      
+      .search-box input:focus {
+        border-color: var(--danger);
+        background: white;
+        box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+      }
+      
+      .search-icon {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        pointer-events: none;
+      }
+      
+      .employee-list {
+        max-height: 450px;
+        overflow-y: auto;
+        border: 2px solid #f1f5f9;
+        border-radius: 16px;
+        background: #f8fafc;
+      }
+      
+      .employee-list::-webkit-scrollbar {
+        width: 8px;
+      }
+      
+      .employee-list::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 10px;
+      }
+      
+      .employee-list::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      
+      .employee-list::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+      }
+      
+      .employee-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        border-bottom: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        background: white;
+      }
+      
+      .employee-item:first-child {
+        border-radius: 14px 14px 0 0;
+      }
+      
+      .employee-item:last-child {
+        border-bottom: none;
+        border-radius: 0 0 14px 14px;
+      }
+      
+      .employee-item:hover {
+        background: #fef2f2;
+        transform: translateX(4px);
+      }
+      
+      .employee-info {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      
+      .employee-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--danger-gradient);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.125rem;
+        font-weight: 700;
+        color: white;
+        flex-shrink: 0;
+      }
+      
+      .employee-details {
+        flex-grow: 1;
+      }
+      
+      .employee-name {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin-bottom: 4px;
+      }
+      
+      .employee-meta {
+        font-size: 0.875rem;
+        color: #64748b;
+      }
+      
+      .remove-btn {
+        padding: 10px 24px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: white;
+        background: var(--danger-gradient);
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+      
+      .employee-item:hover .remove-btn {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      
+      .remove-btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+      }
+      
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+      }
+      
+      .empty-state svg {
+        width: 80px;
+        height: 80px;
+        opacity: 0.3;
+        margin-bottom: 20px;
+      }
+      
+      .empty-state h3 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #64748b;
+        margin-bottom: 8px;
+      }
+      
+      .empty-state p {
+        font-size: 0.9375rem;
+        color: #94a3b8;
+      }
+      
+      .no-results {
+        text-align: center;
+        padding: 40px 20px;
+        color: #64748b;
+      }
+      
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @media (max-width: 768px) {
+        body {
+          padding: 20px 16px;
+        }
+        
+        .header-section h1 {
+          font-size: 2rem;
+        }
+        
+        .header-section p {
+          font-size: 0.9375rem;
+        }
+        
+        .remove-card {
+          padding: 32px 24px;
+          border-radius: 20px;
+        }
+        
+        .employee-item {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 16px;
+        }
+        
+        .employee-info {
+          width: 100%;
+        }
+        
+        .remove-btn {
+          width: 100%;
+          text-align: center;
+          opacity: 1;
+          transform: translateX(0);
+        }
+        
+        .employee-list {
+          max-height: 400px;
+        }
+      }
+    </style>
+</head>
+<body>
+  <div class="main-container">
+    <div class="header-section">
+      <a href="/" class="back-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to Dashboard
+      </a>
+      <div class="icon-wrapper">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 21V19C16 17.9391 15.5786 16.9217 14.8284 16.1716C14.0783 15.4214 13.0609 15 12 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21M22 11H16M12.5 7C12.5 9.20914 10.7091 11 8.5 11C6.29086 11 4.5 9.20914 4.5 7C4.5 4.79086 6.29086 3 8.5 3C10.7091 3 12.5 4.79086 12.5 7Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h1>Remove Employee</h1>
+      <p>Select an employee to remove from the system</p>
+    </div>
+
+    <div class="remove-card">
+      <div class="warning-banner">
+        <svg class="warning-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 9V13M12 17H12.01M5.07183 19H18.9282C20.4678 19 21.4301 17.3333 20.6603 16L13.7321 4C12.9623 2.66667 11.0377 2.66667 10.2679 4L3.33975 16C2.56995 17.3333 3.53223 19 5.07183 19Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="warning-content">
+          <h3>Warning: Permanent Action</h3>
+          <p>Removing an employee will permanently delete their record from the system. This action cannot be undone. Please ensure you have selected the correct employee.</p>
+        </div>
+      </div>
+
+      <div class="search-section">
+        <label class="search-label">Search Employee</label>
+        <div class="search-box">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search by name..." onkeyup="filterEmployees()">
+        </div>
+      </div>
+
+      {% if emps %}
+      <div class="employee-list" id="employeeList">
+        {% for emp in emps %}
+        <div class="employee-item" data-name="{{ emp.first_name }} {{ emp.last_name }}">
+          <div class="employee-info">
+            <div class="employee-avatar">
+              {{ emp.first_name.0 }}{{ emp.last_name.0 }}
+            </div>
+            <div class="employee-details">
+              <div class="employee-name">{{ emp.first_name }} {{ emp.last_name }}</div>
+              <div class="employee-meta">ID: {{ emp.id }}</div>
+            </div>
+          </div>
+          <a href="/remove_emp/{{ emp.id }}" class="remove-btn" onclick="return confirm('Are you sure you want to remove {{ emp.first_name }} {{ emp.last_name }}? This action cannot be undone.')">Remove</a>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13M16 3.13C16.8604 3.3503 17.623 3.8507 18.1676 4.55231C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89317 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3>No employees found</h3>
+        <p>There are no employees in the system to remove</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+  <script>
+    function filterEmployees() {
+      const input = document.getElementById('searchInput');
+      const filter = input.value.toLowerCase();
+      const list = document.getElementById('employeeList');
+      const items = list.getElementsByClassName('employee-item');
+      
+      let visibleCount = 0;
+      
+      for (let i = 0; i < items.length; i++) {
+        const name = items[i].getAttribute('data-name').toLowerCase();
+        
+        if (name.indexOf(filter) > -1) {
+          items[i].style.display = '';
+          visibleCount++;
+        } else {
+          items[i].style.display = 'none';
+        }
+      }
+      
+      const existingNoResults = document.getElementById('noResults');
+      if (existingNoResults) {
+        existingNoResults.remove();
+      }
+      
+      if (visibleCount === 0 && filter !== '') {
+        const noResults = document.createElement('div');
+        noResults.id = 'noResults';
+        noResults.className = 'no-results';
+        noResults.innerHTML = '<p>No employees match your search</p>';
+        list.appendChild(noResults);
+      }
+    }
+  </script>
+</body>
+</html>
